@@ -120,7 +120,7 @@ repos:
   airflow:                    { project: 9, area: Data, platform: required, client_facing: true}
   ayudas:                     { project: 9, area: Data, platform: required, client_facing: false}
   budget:                     { project: 9, area: Data, platform: required, client_facing: false}
-  coverage-planner:           { project: 9, area: Corni, platform: required, client_facing: true}
+  fontan:                     { project: 9, area: Corni, platform: required, client_facing: true}
   cowtrol:                    { project: 9, area: CoWtrol, platform: required, client_facing: true}
   cowtrol-api:                { project: 9, area: CoWtrol, platform: required, client_facing: true}
   finance:                    { project: 9, area: Data, platform: required, client_facing: false}
@@ -217,3 +217,11 @@ unlisted_ok:
   - Taller-Innogando                   # workshop operations - not software or firmware
   - triage-sandbox                     # triage agent end-to-end tests - eval output, not product work
   - trazabilidad-wagyu                 # traceability product - out of scope
+  - alejandria                         # knowledge base - not software or firmware routing
+  - Baliza-LoRa-Rumi-Toro              # hardware prototype - not in firmware fleet yet
+  - corni_zephyr                       # firmware experiment - not in production fleet
+  - grafana-clientes                   # client Grafana stacks - not a product repo
+  - innogando-hardware-skills          # hardware agent skills - not product firmware
+  - network_server_data_decoders       # network-server tooling - not product firmware
+  - restore-backups                    # backup restore tooling - internal ops
+  - rumi-craft-binaries                # build artefacts - not source firmware

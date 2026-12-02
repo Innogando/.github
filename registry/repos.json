@@ -160,7 +160,7 @@
       "platform": "required",
       "client_facing": false
     },
-    "coverage-planner": {
+    "fontan": {
       "project": 9,
       "area": "Corni",
       "platform": "required",
@@ -511,7 +511,15 @@
     "Pataposte",
     "Taller-Innogando",
     "triage-sandbox",
-    "trazabilidad-wagyu"
+    "trazabilidad-wagyu",
+    "alejandria",
+    "Baliza-LoRa-Rumi-Toro",
+    "corni_zephyr",
+    "grafana-clientes",
+    "innogando-hardware-skills",
+    "network_server_data_decoders",
+    "restore-backups",
+    "rumi-craft-binaries"
   ],
   "derived": {
     "sw_repo_area": {
@@ -527,13 +535,13 @@
       "calving-detection": "Data",
       "chirpstack-integration": "Infra",
       "corni-api": "Corni",
-      "coverage-planner": "Corni",
       "cowtrol": "CoWtrol",
       "cowtrol-api": "CoWtrol",
       "design-system": "Cross / Platform",
       "engineering-platform": "Cross / Platform",
       "finance": "Data",
       "fonia-integration": "Infra",
+      "fontan": "Corni",
       "github-workflows": "Cross / Platform",
       "grafana": "Infra",
       "grazing-maps": "Data",
@@ -596,10 +604,10 @@
       "airflow",
       "ayudas",
       "budget",
-      "coverage-planner",
       "cowtrol",
       "cowtrol-api",
       "finance",
+      "fontan",
       "github-workflows",
       "grafana",
       "grazing-maps",
