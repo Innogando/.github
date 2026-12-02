@@ -310,6 +310,13 @@
       "platform": "exempt",
       "client_facing": false
     },
+    "hefesto-bench-cowtrol-api": {
+      "project": 9,
+      "area": "Cross / Platform",
+      "platform": "exempt",
+      "client_facing": false,
+      "notes": "Hefesto benchmark mirror - eval output, not product work"
+    },
     "fonia-integration": {
       "project": 9,
       "area": "Infra",
@@ -500,7 +507,6 @@
     "brazo-tests",
     "demo-repository",
     "Hardware-Operations-Supply-Chain",
-    "hefesto-bench-cowtrol-api",
     "Impresora-3D-Bambu-A1",
     "Impresora-3D-Prusa-MK3S",
     "innogando-lib-kicad",
@@ -550,6 +556,7 @@
       "grafana": "Infra",
       "grazing-maps": "Data",
       "heats-detection": "Data",
+      "hefesto-bench-cowtrol-api": "Cross / Platform",
       "innobot": "Cross / Platform",
       "innobrain": "Cross / Platform",
       "k8s-infra": "Infra",
