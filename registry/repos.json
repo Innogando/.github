@@ -519,7 +519,11 @@
     "innogando-hardware-skills",
     "network_server_data_decoders",
     "restore-backups",
-    "rumi-craft-binaries"
+    "rumi-craft-binaries",
+    "rumi-integration",
+    "rumi-pro-hw",
+    "rumi-sam",
+    "telemetria"
   ],
   "derived": {
     "sw_repo_area": {
