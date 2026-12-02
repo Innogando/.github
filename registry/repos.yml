@@ -1,9 +1,10 @@
 # Innogando repository registry
 #
-# Single source of truth for two facts about every active software and firmware repo:
+# Single source of truth for three facts about every active software and firmware repo:
 #
 #   1. which project board its issues route to, and which Area they get
 #   2. whether the repo is expected to carry the engineering-platform conventions
+#   3. whether output from the repo is client-facing (product code clients use)
 #
 # Adding a repo or moving an area is a one-line change here. Nothing else needs editing:
 # .github/workflows/add-issue-to-project.yml reads this file, and so do the innobot
@@ -11,12 +12,15 @@
 #
 # Consumers (fetch the raw file, do not copy the values):
 #   gh api repos/Innogando/.github/contents/registry/repos.yml --jq .content | base64 -d
+#   engineering-platform `guard-git` hook (merge policy on client-facing repos)
+#   engineering-platform `merge-pr` skill
 #
 # registry-validate.yml enforces, on every PR touching this file and weekly:
 #   - every key is a live, non-archived org repo with exactly that casing
 #   - every `area` is a current option of that project's Area field
 #   - every active software/firmware org repo appears in `repos` or `unlisted_ok`
 #   - every repo carrying auto-add-to-project.yml has an entry with a matching `project`
+#   - every `client_facing` is a boolean when present (missing warns; missing = true)
 
 schema: 1
 
@@ -104,84 +108,89 @@ workflow_labels:
 #   require_label  true = skip the issue unless it carries an area label
 #   platform       required | exempt    required = must carry .ai-platform.json,
 #                                       checked by platform-drift.yml
+#   client_facing  true | false         true = product output clients see; false = internal only.
+#                                       Missing means true (when unsure, true). The area head for
+#                                       the repo's Area proposes the value; Álvaro approves. A PR
+#                                       that sets false must explain why no client sees the output.
 #   product        optional grouping key for reporting, when no Area fits
 #   confirm        true = seeded value, still to be confirmed by the area owner
 #   notes          why this entry looks the way it does
 repos:
   # --- #9 Granja de Rus (software) --------------------------------------------
-  airflow:                    { project: 9, area: Data, platform: required }
-  ayudas:                     { project: 9, area: Data, platform: required }
-  budget:                     { project: 9, area: Data, platform: required }
-  coverage-planner:           { project: 9, area: Corni, platform: required }
-  cowtrol:                    { project: 9, area: CoWtrol, platform: required }
-  cowtrol-api:                { project: 9, area: CoWtrol, platform: required }
-  finance:                    { project: 9, area: Data, platform: required }
-  github-workflows:           { project: 9, area: "Cross / Platform", platform: required }
-  grafana:                    { project: 9, area: Infra, platform: required }
-  grazing-maps:               { project: 9, area: Data, platform: required }
-  innobot:                    { project: 9, area: "Cross / Platform", platform: required }
-  k8s-infra:                  { project: 9, area: Infra, platform: required }
-  n8n:                        { project: 9, area: Infra, platform: required }
-  navidad:                    { project: 9, area: "Cross / Platform", platform: required }
-  rumi-api:                   { project: 9, area: Rumi, platform: required }
-  rumi-app:                   { project: 9, area: Rumi, platform: required }
-  rumi-claude:                { project: 9, area: "Cross / Platform", platform: required }
-  rumi-mcp:                   { project: 9, area: Rumi, platform: required }
-  rumia-agent:                { project: 9, area: "Cross / Platform", platform: required }
+  airflow:                    { project: 9, area: Data, platform: required, client_facing: true}
+  ayudas:                     { project: 9, area: Data, platform: required, client_facing: false}
+  budget:                     { project: 9, area: Data, platform: required, client_facing: false}
+  fontan:                     { project: 9, area: Corni, platform: required, client_facing: true}
+  cowtrol:                    { project: 9, area: CoWtrol, platform: required, client_facing: true}
+  cowtrol-api:                { project: 9, area: CoWtrol, platform: required, client_facing: true}
+  finance:                    { project: 9, area: Data, platform: required, client_facing: false}
+  github-workflows:           { project: 9, area: "Cross / Platform", platform: required, client_facing: false}
+  grafana:                    { project: 9, area: Infra, platform: required, client_facing: false}
+  grazing-maps:               { project: 9, area: Data, platform: required, client_facing: true}
+  innobot:                    { project: 9, area: "Cross / Platform", platform: required, client_facing: false}
+  k8s-infra:                  { project: 9, area: Infra, platform: required, client_facing: true}
+  n8n:                        { project: 9, area: Infra, platform: required, client_facing: true}
+  navidad:                    { project: 9, area: "Cross / Platform", platform: required, client_facing: false}
+  rumi-api:                   { project: 9, area: Rumi, platform: required, client_facing: true}
+  rumi-app:                   { project: 9, area: Rumi, platform: required, client_facing: true}
+  rumi-claude:                { project: 9, area: "Cross / Platform", platform: required, client_facing: true}
+  rumi-mcp:                   { project: 9, area: Rumi, platform: required, client_facing: true}
+  rumia-agent:                { project: 9, area: "Cross / Platform", platform: required, client_facing: true}
   # created 2026-10-09: runtime agents (role cards, Agent SDK runtime, evals), ADR-0005..0008
-  agents:                     { project: 9, area: "Cross / Platform", platform: required }
+  agents:                     { project: 9, area: "Cross / Platform", platform: required, client_facing: true}
   # this repo: org templates, reusable workflows and this registry
-  ".github":                  { project: 9, area: "Cross / Platform", platform: exempt }
-  alertmanager-asterisk-bridge: { project: 9, area: Infra, platform: exempt }
-  andorra-integration:        { project: 9, area: Infra, platform: exempt }
-  asterisk:                   { project: 9, area: Infra, platform: exempt }
-  chirpstack-integration:     { project: 9, area: Infra, platform: exempt }
-  corni-api:                  { project: 9, area: Corni, platform: exempt }
+  ".github":                  { project: 9, area: "Cross / Platform", platform: exempt, client_facing: true}
+  alertmanager-asterisk-bridge: { project: 9, area: Infra, platform: exempt, client_facing: false}
+  andorra-integration:        { project: 9, area: Infra, platform: exempt, client_facing: true}
+  asterisk:                   { project: 9, area: Infra, platform: exempt, client_facing: true}
+  chirpstack-integration:     { project: 9, area: Infra, platform: exempt, client_facing: true}
+  corni-api:                  { project: 9, area: Corni, platform: exempt, client_facing: true}
   # created 2026-11-25: brand spec, design tokens and a Claude skill; no product code,
   # so it does not carry the platform layer
-  design-system:              { project: 9, area: "Cross / Platform", platform: exempt }
+  design-system:              { project: 9, area: "Cross / Platform", platform: exempt, client_facing: false}
   # is the platform; carries no pin of its own
-  engineering-platform:       { project: 9, area: "Cross / Platform", platform: exempt }
-  fonia-integration:          { project: 9, area: Infra, platform: exempt }
+  engineering-platform:       { project: 9, area: "Cross / Platform", platform: exempt, client_facing: false}
+  hefesto-bench-cowtrol-api:  { project: 9, area: "Cross / Platform", platform: exempt, client_facing: false, notes: "Hefesto benchmark mirror - eval output, not product work" }
+  fonia-integration:          { project: 9, area: Infra, platform: exempt, client_facing: true}
   # created 2026-10-07; Area seeded from heats-detection, to confirm with its owner
-  calving-detection:          { project: 9, area: Data, platform: exempt, confirm: true }
-  heats-detection:            { project: 9, area: Data, platform: exempt }
+  calving-detection:          { project: 9, area: Data, platform: exempt, confirm: true, client_facing: true}
+  heats-detection:            { project: 9, area: Data, platform: exempt, client_facing: true}
   # company knowledge meta-repo (ADR-0001 in the repo): knowledge and a generated
   # catalog, no product code, so it does not carry the platform layer
-  innobrain:                  { project: 9, area: "Cross / Platform", platform: exempt }
+  innobrain:                  { project: 9, area: "Cross / Platform", platform: exempt, client_facing: true}
   # cross-cutting planning repo: Area comes from the issue's area label
-  management:                 { project: 9, area: null, platform: exempt, require_label: true }
-  mapa-pac:                   { project: 9, area: Data, platform: exempt }
-  mikrotik-programer:         { project: 9, area: Infra, platform: exempt }
-  pagosdeizcala-integration:  { project: 9, area: Rumi, platform: exempt }
-  Rumi-Gps-Utilities:         { project: 9, area: Rumi, platform: exempt }
-  rumi-pro-api:               { project: 9, area: "Rumi PRO", platform: exempt }
-  sigpac:                     { project: 9, area: Data, platform: exempt }
-  splash-api:                 { project: 9, area: "Cross / Platform", platform: exempt }
-  splash_ui:                  { project: 9, area: "Cross / Platform", platform: exempt }
-  support-knowledge:          { project: 9, area: "Cross / Platform", platform: exempt }
-  vo-connector:               { project: 9, area: Rumi, platform: exempt }
+  management:                 { project: 9, area: null, platform: exempt, require_label: true, client_facing: false}
+  mapa-pac:                   { project: 9, area: Data, platform: exempt, client_facing: true}
+  mikrotik-programer:         { project: 9, area: Infra, platform: exempt, client_facing: true}
+  pagosdeizcala-integration:  { project: 9, area: Rumi, platform: exempt, client_facing: true}
+  Rumi-Gps-Utilities:         { project: 9, area: Rumi, platform: exempt, client_facing: true}
+  rumi-pro-api:               { project: 9, area: "Rumi PRO", platform: exempt, client_facing: true}
+  sigpac:                     { project: 9, area: Data, platform: exempt, client_facing: true}
+  splash-api:                 { project: 9, area: "Cross / Platform", platform: exempt, client_facing: true}
+  splash_ui:                  { project: 9, area: "Cross / Platform", platform: exempt, client_facing: true}
+  support-knowledge:          { project: 9, area: "Cross / Platform", platform: exempt, client_facing: true}
+  vo-connector:               { project: 9, area: Rumi, platform: exempt, client_facing: true}
   # created 2026-09-24; farmer-facing assistant on Rumi, Area to confirm with its owner
-  virtual-farmers:            { project: 9, area: Rumi, platform: exempt, confirm: true }
+  virtual-farmers:            { project: 9, area: Rumi, platform: exempt, confirm: true, client_facing: true}
   # created 2026-09-07; the coverage check caught it before anyone filed against it.
   # Bootstrapped with the platform layer the same day, so it is a real consumer --
   # the drift check's reverse direction caught the stale `exempt`.
-  whatsapp-templates:         { project: 9, area: CoWtrol, platform: required }
+  whatsapp-templates:         { project: 9, area: CoWtrol, platform: required, client_facing: true}
 
   # --- #11 Granja de Hardware (firmware) --------------------------------------
-  cinta-test:       { project: 11, area: Taller, platform: exempt }
-  corni:            { project: 11, area: Corni, platform: exempt }
-  innolaser:        { project: 11, area: Taller, platform: exempt }
-  lorawan-devices:  { project: 11, area: Rumi, platform: exempt }
-  pedometer:        { project: 11, area: Rumi, platform: exempt }
+  cinta-test:       { project: 11, area: Taller, platform: exempt, client_facing: true}
+  corni:            { project: 11, area: Corni, platform: exempt, client_facing: true}
+  innolaser:        { project: 11, area: Taller, platform: exempt, client_facing: true}
+  lorawan-devices:  { project: 11, area: Rumi, platform: exempt, client_facing: true}
+  pedometer:        { project: 11, area: Rumi, platform: exempt, client_facing: true}
   # canonical name is capitalised; the old lower-case list never matched it
-  Porci:            { project: 11, area: Porci, platform: exempt }
-  rumi:             { project: 11, area: Rumi, platform: exempt }
-  rumi-bull:        { project: 11, area: Rumi, platform: exempt }
-  rumi-craft:       { project: 11, area: Firmware, platform: exempt }
-  rumi-dairy-hw:    { project: 11, area: "Rumi Dairy", platform: exempt }
-  rumi-hw:          { project: 11, area: Rumi, platform: exempt }
-  rumi-pro:         { project: 11, area: Rumi, platform: exempt }
+  Porci:            { project: 11, area: Porci, platform: exempt, client_facing: true}
+  rumi:             { project: 11, area: Rumi, platform: exempt, client_facing: true}
+  rumi-bull:        { project: 11, area: Rumi, platform: exempt, client_facing: true}
+  rumi-craft:       { project: 11, area: Firmware, platform: exempt, client_facing: true}
+  rumi-dairy-hw:    { project: 11, area: "Rumi Dairy", platform: exempt, client_facing: true}
+  rumi-hw:          { project: 11, area: Rumi, platform: exempt, client_facing: true}
+  rumi-pro:         { project: 11, area: Rumi, platform: exempt, client_facing: true}
 
 # Active repos deliberately left out of the registry. Listed so that the
 # "every active repo is registered" check stays a real gate instead of noise.
@@ -197,7 +206,6 @@ unlisted_ok:
   - brazo-tests                        # mechanical
   - demo-repository                   # GitHub demo template - not a product
   - Hardware-Operations-Supply-Chain   # hardware operations - not software or firmware
-  - hefesto-bench-cowtrol-api         # Hefesto benchmark mirror - eval output, not product work
   - Impresora-3D-Bambu-A1              # mechanical
   - Impresora-3D-Prusa-MK3S            # mechanical
   - innogando-lib-kicad                # KiCad part library
@@ -209,3 +217,15 @@ unlisted_ok:
   - Taller-Innogando                   # workshop operations - not software or firmware
   - triage-sandbox                     # triage agent end-to-end tests - eval output, not product work
   - trazabilidad-wagyu                 # traceability product - out of scope
+  - alejandria                         # knowledge base - not software or firmware routing
+  - Baliza-LoRa-Rumi-Toro              # hardware prototype - not in firmware fleet yet
+  - corni_zephyr                       # firmware experiment - not in production fleet
+  - grafana-clientes                   # client Grafana stacks - not a product repo
+  - innogando-hardware-skills          # hardware agent skills - not product firmware
+  - network_server_data_decoders       # network-server tooling - not product firmware
+  - restore-backups                    # backup restore tooling - internal ops
+  - rumi-craft-binaries                # build artefacts - not source firmware
+  - rumi-integration                   # integration sandbox - not production routing
+  - rumi-pro-hw                        # hardware variant - not in firmware fleet yet
+  - rumi-sam                           # SAM firmware line - not in production fleet yet
+  - telemetria                         # telemetry tooling - internal, not product firmware

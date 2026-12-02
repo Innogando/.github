@@ -1,11 +1,13 @@
 # Repository registry
 
-`repos.yml` is the single source of truth for two facts about every active software
+`repos.yml` is the single source of truth for three facts about every active software
 and firmware repository:
 
 1. **which board its issues go to, and which Area they get** — project #9 *Granja de
    Rus* or #11 *Granja de Hardware*
 2. **whether the repo is expected to carry the `engineering-platform` conventions**
+3. **whether output from the repo is client-facing** — product code or surfaces clients
+   use (`client_facing: true`) vs internal-only tooling
 
 Both used to be spread across seven hand-maintained copies kept aligned by comments.
 
@@ -17,8 +19,11 @@ it. If it should stay off the boards, add it to `unlisted_ok` with a reason inst
 decision rather than being forgotten.
 
 ```yaml
-  my-new-service:  { project: 9, area: Infra, platform: required }
+  my-new-service:  { project: 9, area: Infra, platform: required, client_facing: true }
 ```
+
+Omit `client_facing` only when you intentionally accept the default: **missing means
+client-facing** (the validator warns until you set it explicitly).
 
 Then give it the caller workflow: `python3 registry/enroll.py --apply --repo my-new-service`.
 
@@ -98,6 +103,8 @@ area owner. Remove it once someone has confirmed the value.
 | `.github/workflows/platform-drift.yml` | `platform_drift.py` |
 | `innobot/reports` | `sw_repo_area`, `hw_repos`, `label_area` all come from here |
 | `framework-personas-v2/operativa` | the area list and label ids |
+| `engineering-platform` `guard-git` hook | merge policy on client-facing repos |
+| `engineering-platform` `merge-pr` skill | reads `client_facing` when merging PRs |
 
 Fetch it, do not copy it. `repos.json` is generated from `repos.yml` by
 `export.py` and kept in sync by CI, so a consumer needs no YAML parser:

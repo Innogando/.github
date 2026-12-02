@@ -145,290 +145,354 @@
     "airflow": {
       "project": 9,
       "area": "Data",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "ayudas": {
       "project": 9,
       "area": "Data",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": false
     },
     "budget": {
       "project": 9,
       "area": "Data",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": false
     },
-    "coverage-planner": {
+    "fontan": {
       "project": 9,
       "area": "Corni",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "cowtrol": {
       "project": 9,
       "area": "CoWtrol",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "cowtrol-api": {
       "project": 9,
       "area": "CoWtrol",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "finance": {
       "project": 9,
       "area": "Data",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": false
     },
     "github-workflows": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": false
     },
     "grafana": {
       "project": 9,
       "area": "Infra",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": false
     },
     "grazing-maps": {
       "project": 9,
       "area": "Data",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "innobot": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": false
     },
     "k8s-infra": {
       "project": 9,
       "area": "Infra",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "n8n": {
       "project": 9,
       "area": "Infra",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "navidad": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": false
     },
     "rumi-api": {
       "project": 9,
       "area": "Rumi",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "rumi-app": {
       "project": 9,
       "area": "Rumi",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "rumi-claude": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "rumi-mcp": {
       "project": 9,
       "area": "Rumi",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "rumia-agent": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "agents": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     ".github": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "alertmanager-asterisk-bridge": {
       "project": 9,
       "area": "Infra",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": false
     },
     "andorra-integration": {
       "project": 9,
       "area": "Infra",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "asterisk": {
       "project": 9,
       "area": "Infra",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "chirpstack-integration": {
       "project": 9,
       "area": "Infra",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "corni-api": {
       "project": 9,
       "area": "Corni",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "design-system": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": false
     },
     "engineering-platform": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": false
+    },
+    "hefesto-bench-cowtrol-api": {
+      "project": 9,
+      "area": "Cross / Platform",
+      "platform": "exempt",
+      "client_facing": false,
+      "notes": "Hefesto benchmark mirror - eval output, not product work"
     },
     "fonia-integration": {
       "project": 9,
       "area": "Infra",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "calving-detection": {
       "project": 9,
       "area": "Data",
       "platform": "exempt",
-      "confirm": true
+      "confirm": true,
+      "client_facing": true
     },
     "heats-detection": {
       "project": 9,
       "area": "Data",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "innobrain": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "management": {
       "project": 9,
       "area": null,
       "platform": "exempt",
-      "require_label": true
+      "require_label": true,
+      "client_facing": false
     },
     "mapa-pac": {
       "project": 9,
       "area": "Data",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "mikrotik-programer": {
       "project": 9,
       "area": "Infra",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "pagosdeizcala-integration": {
       "project": 9,
       "area": "Rumi",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "Rumi-Gps-Utilities": {
       "project": 9,
       "area": "Rumi",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "rumi-pro-api": {
       "project": 9,
       "area": "Rumi PRO",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "sigpac": {
       "project": 9,
       "area": "Data",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "splash-api": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "splash_ui": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "support-knowledge": {
       "project": 9,
       "area": "Cross / Platform",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "vo-connector": {
       "project": 9,
       "area": "Rumi",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "virtual-farmers": {
       "project": 9,
       "area": "Rumi",
       "platform": "exempt",
-      "confirm": true
+      "confirm": true,
+      "client_facing": true
     },
     "whatsapp-templates": {
       "project": 9,
       "area": "CoWtrol",
-      "platform": "required"
+      "platform": "required",
+      "client_facing": true
     },
     "cinta-test": {
       "project": 11,
       "area": "Taller",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "corni": {
       "project": 11,
       "area": "Corni",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "innolaser": {
       "project": 11,
       "area": "Taller",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "lorawan-devices": {
       "project": 11,
       "area": "Rumi",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "pedometer": {
       "project": 11,
       "area": "Rumi",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "Porci": {
       "project": 11,
       "area": "Porci",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "rumi": {
       "project": 11,
       "area": "Rumi",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "rumi-bull": {
       "project": 11,
       "area": "Rumi",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "rumi-craft": {
       "project": 11,
       "area": "Firmware",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "rumi-dairy-hw": {
       "project": 11,
       "area": "Rumi Dairy",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "rumi-hw": {
       "project": 11,
       "area": "Rumi",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     },
     "rumi-pro": {
       "project": 11,
       "area": "Rumi",
-      "platform": "exempt"
+      "platform": "exempt",
+      "client_facing": true
     }
   },
   "unlisted_ok": [
@@ -443,7 +507,6 @@
     "brazo-tests",
     "demo-repository",
     "Hardware-Operations-Supply-Chain",
-    "hefesto-bench-cowtrol-api",
     "Impresora-3D-Bambu-A1",
     "Impresora-3D-Prusa-MK3S",
     "innogando-lib-kicad",
@@ -454,7 +517,19 @@
     "Pataposte",
     "Taller-Innogando",
     "triage-sandbox",
-    "trazabilidad-wagyu"
+    "trazabilidad-wagyu",
+    "alejandria",
+    "Baliza-LoRa-Rumi-Toro",
+    "corni_zephyr",
+    "grafana-clientes",
+    "innogando-hardware-skills",
+    "network_server_data_decoders",
+    "restore-backups",
+    "rumi-craft-binaries",
+    "rumi-integration",
+    "rumi-pro-hw",
+    "rumi-sam",
+    "telemetria"
   ],
   "derived": {
     "sw_repo_area": {
@@ -470,17 +545,18 @@
       "calving-detection": "Data",
       "chirpstack-integration": "Infra",
       "corni-api": "Corni",
-      "coverage-planner": "Corni",
       "cowtrol": "CoWtrol",
       "cowtrol-api": "CoWtrol",
       "design-system": "Cross / Platform",
       "engineering-platform": "Cross / Platform",
       "finance": "Data",
       "fonia-integration": "Infra",
+      "fontan": "Corni",
       "github-workflows": "Cross / Platform",
       "grafana": "Infra",
       "grazing-maps": "Data",
       "heats-detection": "Data",
+      "hefesto-bench-cowtrol-api": "Cross / Platform",
       "innobot": "Cross / Platform",
       "innobrain": "Cross / Platform",
       "k8s-infra": "Infra",
@@ -539,10 +615,10 @@
       "airflow",
       "ayudas",
       "budget",
-      "coverage-planner",
       "cowtrol",
       "cowtrol-api",
       "finance",
+      "fontan",
       "github-workflows",
       "grafana",
       "grazing-maps",

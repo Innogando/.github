@@ -13,6 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import registry as reg  # noqa: E402
+from validate import Report, check_client_facing  # noqa: E402
 
 try:                                       # this file must run under bare python3
     import pytest
@@ -214,6 +215,39 @@ def test_the_json_fallback_matches_the_yaml():
             assert reg.resolve(fallback, repo, label_set) == reg.resolve(
                 REGISTRY, repo, label_set
             ), (repo, label_set)
+
+
+def test_client_facing_must_be_a_boolean_not_a_string():
+    rep = Report("text")
+    check_client_facing(
+        "bad-repo",
+        {"project": 9, "area": "Infra", "platform": "required", "client_facing": "false"},
+        rep,
+    )
+    assert rep.errors and "client_facing must be true or false" in rep.errors[0]
+    assert not rep.warnings
+
+
+def test_client_facing_true_and_false_are_accepted():
+    for value in (True, False):
+        rep = Report("text")
+        check_client_facing(
+            "ok-repo",
+            {"project": 9, "area": "Infra", "platform": "required", "client_facing": value},
+            rep,
+        )
+        assert not rep.errors and not rep.warnings, value
+
+
+def test_client_facing_missing_emits_a_warning():
+    rep = Report("text")
+    check_client_facing(
+        "new-repo",
+        {"project": 9, "area": "Infra", "platform": "required"},
+        rep,
+    )
+    assert not rep.errors
+    assert rep.warnings and "missing client_facing" in rep.warnings[0]
 
 
 def test_no_repo_is_both_registered_and_unlisted():

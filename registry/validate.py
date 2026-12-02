@@ -34,7 +34,8 @@ import registry as reg  # noqa: E402
 ORG = "Innogando"
 CALLER_PATH = ".github/workflows/auto-add-to-project.yml"
 ENTRY_KEYS = {
-    "project", "area", "platform", "require_label", "product", "confirm", "notes",
+    "project", "area", "platform", "client_facing",
+    "require_label", "product", "confirm", "notes",
 }
 REQUIRED_KEYS = {"project", "area", "platform"}
 
@@ -55,6 +56,20 @@ class Report:
 
     def ok(self, msg: str) -> None:
         print(f"ok      {msg}")
+
+
+def check_client_facing(name: str, cfg: dict, rep: Report) -> None:
+    """Validate client_facing on one repos: entry (boolean when set; warn when missing)."""
+    if "client_facing" in cfg:
+        if not isinstance(cfg["client_facing"], bool):
+            rep.error(
+                f"{name}: client_facing must be true or false, got {cfg['client_facing']!r}"
+            )
+    else:
+        rep.warn(
+            f"{name}: missing client_facing (defaults to client-facing true); "
+            "set it explicitly"
+        )
 
 
 def gh_json(*args: str) -> object:
@@ -149,6 +164,7 @@ def main() -> int:
             rep.error(f"{name}: project must be 9, 11 or none, got {cfg.get('project')!r}")
         if cfg.get("area") is None and cfg.get("project") in (9, 11) and not cfg.get("require_label"):
             rep.error(f"{name}: area is null but require_label is not true")
+        check_client_facing(name, cfg, rep)
     overlap = sorted(set(repos) & unlisted)
     if overlap:
         rep.error(f"listed in both repos and unlisted_ok: {', '.join(overlap)}")
