@@ -225,3 +225,7 @@ unlisted_ok:
   - network_server_data_decoders       # network-server tooling - not product firmware
   - restore-backups                    # backup restore tooling - internal ops
   - rumi-craft-binaries                # build artefacts - not source firmware
+  - rumi-integration                   # integration sandbox - not production routing
+  - rumi-pro-hw                        # hardware variant - not in firmware fleet yet
+  - rumi-sam                           # SAM firmware line - not in production fleet yet
+  - telemetria                         # telemetry tooling - internal, not product firmware
