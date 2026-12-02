@@ -34,7 +34,8 @@ import registry as reg  # noqa: E402
 ORG = "Innogando"
 CALLER_PATH = ".github/workflows/auto-add-to-project.yml"
 ENTRY_KEYS = {
-    "project", "area", "platform", "require_label", "product", "confirm", "notes",
+    "project", "area", "platform", "client_facing",
+    "require_label", "product", "confirm", "notes",
 }
 REQUIRED_KEYS = {"project", "area", "platform"}
 
@@ -149,6 +150,16 @@ def main() -> int:
             rep.error(f"{name}: project must be 9, 11 or none, got {cfg.get('project')!r}")
         if cfg.get("area") is None and cfg.get("project") in (9, 11) and not cfg.get("require_label"):
             rep.error(f"{name}: area is null but require_label is not true")
+        if "client_facing" in cfg:
+            if not isinstance(cfg["client_facing"], bool):
+                rep.error(
+                    f"{name}: client_facing must be true or false, got {cfg['client_facing']!r}"
+                )
+        else:
+            rep.warn(
+                f"{name}: missing client_facing (defaults to client-facing true); "
+                "set it explicitly"
+            )
     overlap = sorted(set(repos) & unlisted)
     if overlap:
         rep.error(f"listed in both repos and unlisted_ok: {', '.join(overlap)}")
