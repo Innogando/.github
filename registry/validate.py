@@ -58,6 +58,20 @@ class Report:
         print(f"ok      {msg}")
 
 
+def check_client_facing(name: str, cfg: dict, rep: Report) -> None:
+    """Validate client_facing on one repos: entry (boolean when set; warn when missing)."""
+    if "client_facing" in cfg:
+        if not isinstance(cfg["client_facing"], bool):
+            rep.error(
+                f"{name}: client_facing must be true or false, got {cfg['client_facing']!r}"
+            )
+    else:
+        rep.warn(
+            f"{name}: missing client_facing (defaults to client-facing true); "
+            "set it explicitly"
+        )
+
+
 def gh_json(*args: str) -> object:
     proc = subprocess.run(["gh", *args], capture_output=True, text=True)
     if proc.returncode != 0:
@@ -150,16 +164,7 @@ def main() -> int:
             rep.error(f"{name}: project must be 9, 11 or none, got {cfg.get('project')!r}")
         if cfg.get("area") is None and cfg.get("project") in (9, 11) and not cfg.get("require_label"):
             rep.error(f"{name}: area is null but require_label is not true")
-        if "client_facing" in cfg:
-            if not isinstance(cfg["client_facing"], bool):
-                rep.error(
-                    f"{name}: client_facing must be true or false, got {cfg['client_facing']!r}"
-                )
-        else:
-            rep.warn(
-                f"{name}: missing client_facing (defaults to client-facing true); "
-                "set it explicitly"
-            )
+        check_client_facing(name, cfg, rep)
     overlap = sorted(set(repos) & unlisted)
     if overlap:
         rep.error(f"listed in both repos and unlisted_ok: {', '.join(overlap)}")
