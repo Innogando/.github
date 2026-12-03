@@ -164,7 +164,7 @@
       "project": 9,
       "area": "Corni",
       "platform": "required",
-      "client_facing": true
+      "client_facing": false
     },
     "cowtrol": {
       "project": 9,
@@ -176,7 +176,7 @@
       "project": 9,
       "area": "CoWtrol",
       "platform": "required",
-      "client_facing": true
+      "client_facing": false
     },
     "finance": {
       "project": 9,
@@ -218,7 +218,7 @@
       "project": 9,
       "area": "Infra",
       "platform": "required",
-      "client_facing": true
+      "client_facing": false
     },
     "navidad": {
       "project": 9,

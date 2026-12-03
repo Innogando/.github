@@ -120,16 +120,16 @@ repos:
   airflow:                    { project: 9, area: Data, platform: required, client_facing: true}
   ayudas:                     { project: 9, area: Data, platform: required, client_facing: false}
   budget:                     { project: 9, area: Data, platform: required, client_facing: false}
-  fontan:                     { project: 9, area: Corni, platform: required, client_facing: true}
+  fontan:                     { project: 9, area: Corni, platform: required, client_facing: false}
   cowtrol:                    { project: 9, area: CoWtrol, platform: required, client_facing: true}
-  cowtrol-api:                { project: 9, area: CoWtrol, platform: required, client_facing: true}
+  cowtrol-api:                { project: 9, area: CoWtrol, platform: required, client_facing: false}
   finance:                    { project: 9, area: Data, platform: required, client_facing: false}
   github-workflows:           { project: 9, area: "Cross / Platform", platform: required, client_facing: false}
   grafana:                    { project: 9, area: Infra, platform: required, client_facing: false}
   grazing-maps:               { project: 9, area: Data, platform: required, client_facing: true}
   innobot:                    { project: 9, area: "Cross / Platform", platform: required, client_facing: false}
   k8s-infra:                  { project: 9, area: Infra, platform: required, client_facing: true}
-  n8n:                        { project: 9, area: Infra, platform: required, client_facing: true}
+  n8n:                        { project: 9, area: Infra, platform: required, client_facing: false}
   navidad:                    { project: 9, area: "Cross / Platform", platform: required, client_facing: false}
   rumi-api:                   { project: 9, area: Rumi, platform: required, client_facing: true}
   rumi-app:                   { project: 9, area: Rumi, platform: required, client_facing: true}
