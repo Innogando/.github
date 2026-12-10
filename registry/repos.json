@@ -260,7 +260,7 @@
       "project": 9,
       "area": "Cross / Platform",
       "platform": "required",
-      "client_facing": true
+      "client_facing": false
     },
     ".github": {
       "project": 9,
