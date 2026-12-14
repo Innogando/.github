@@ -6,6 +6,12 @@
 # or when a member or org admin approved the current head. Contract and glob syntax:
 # Innogando/github-workflows, risk-path-review.
 
+# Author ownership (team decision 10/12, ADR-0009): every member of `owners` may
+# merge their own change and answers for what they deploy, so they count as members
+# of every area below. Autonomous agents act as bot accounts, never team members, so
+# their PRs still wait for a person's approval: the areas say what is risky and whom
+# to ask.
+owners: full-stack
 areas:
   # Public repository: everything here is visible to anyone and is reused by every
   # repo in the organization (issue forms, PR template, shared workflows, the repo
