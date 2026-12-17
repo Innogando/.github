@@ -13,13 +13,23 @@ name: Add issue to a project board
 
 on:
   workflow_call:
+    inputs:
+      runner:
+        description: >-
+          Label of the runner the job runs on. The default is the org's always-warm
+          `innogando-ci` scale set (runner group `ci`: private repos only), so this
+          sub-minute job is not billed a GitHub-hosted minute. A caller that cannot use
+          it (a public repo, or one outside that group) passes a GitHub-hosted label such
+          as `ubuntu-24.04`; left on the default it would queue forever.
+        type: string
+        default: innogando-ci
     secrets:
       GH_PROJECTS_PAT:
         required: true
 
 jobs:
   add-and-set-fields:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.runner }}
     steps:
       - name: Check out the registry
         uses: actions/checkout@v4
@@ -30,8 +40,14 @@ jobs:
           token: ${{ secrets.GH_PROJECTS_PAT }}
           sparse-checkout: registry
 
+      # `--user --break-system-packages`: Ubuntu 24.04's system Python is PEP 668
+      # "externally managed", so a bare `pip install` fails on the innogando-ci image when
+      # PyYAML is absent. `--user` installs under ~/.local and leaves the system alone.
+      # Hosted ubuntu-24.04 already has PyYAML, so the guard skips this there.
       - name: Install PyYAML if the runner lacks it
-        run: python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+        run: |
+          python3 -c "import yaml" 2>/dev/null \
+            || python3 -m pip install --quiet --user --break-system-packages pyyaml
 
       - name: Resolve the board and Area from the registry
         id: route

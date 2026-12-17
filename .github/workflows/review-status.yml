@@ -13,4 +13,8 @@ jobs:
   review:
     if: github.event.pull_request.draft == false
     uses: Innogando/.github/.github/workflows/pr-review-status.yml@main
+    # This repo is public: the private-only `ci` runner group (innogando-ci) cannot
+    # serve it, so it stays on a GitHub-hosted runner. Private repos use the default.
+    with:
+      runner: ubuntu-24.04
     secrets: inherit

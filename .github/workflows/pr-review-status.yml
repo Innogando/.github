@@ -10,13 +10,23 @@ name: PR review status
 
 on:
   workflow_call:
+    inputs:
+      runner:
+        description: >-
+          Label of the runner the job runs on. The default is the org's always-warm
+          `innogando-ci` scale set (runner group `ci`: private repos only), so this
+          sub-minute job is not billed a GitHub-hosted minute. A caller that cannot use
+          it (a public repo, or one outside that group) passes a GitHub-hosted label such
+          as `ubuntu-24.04`; left on the default it would queue forever.
+        type: string
+        default: innogando-ci
     secrets:
       GH_PROJECTS_PAT:
         required: true
 
 jobs:
   review-status:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.runner }}
     steps:
       - uses: actions/github-script@v7
         with:
